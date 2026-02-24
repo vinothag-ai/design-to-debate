@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PitchCraft 360| Student Summit 2026</title>
+
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:#ffffff;
+overflow-x:hidden;
+position:relative;
+}
+
+/* ===== Neon Animated Background ===== */
+.background{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-5;
+overflow:hidden;
+}
+
+.background::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+top:-50%;
+left:-50%;
+background:
+radial-gradient(circle at 20% 30%, rgba(0,255,255,0.25), transparent 40%),
+radial-gradient(circle at 80% 20%, rgba(255,0,255,0.25), transparent 40%),
+radial-gradient(circle at 70% 80%, rgba(0,153,255,0.25), transparent 40%);
+filter:blur(120px);
+animation: meshMove 20s ease-in-out infinite alternate;
+}
+
+@keyframes meshMove{
+0%{transform:translate(0,0) scale(1);}
+50%{transform:translate(-80px,60px) scale(1.1);}
+100%{transform:translate(80px,-60px) scale(1);}
+}
+
+/* Mouse Glow */
+.mouse-light{
+position:fixed;
+width:400px;
+height:400px;
+border-radius:50%;
+pointer-events:none;
+background:radial-gradient(circle, rgba(0,255,255,0.35), transparent 60%);
+filter:blur(120px);
+z-index:-1;
+transform:translate(-50%,-50%);
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:18px 8%;
+background:rgba(5,8,22,0.6);
+backdrop-filter:blur(15px);
+border-bottom:1px solid rgba(0,255,255,0.2);
+z-index:1000;
+}
+
+nav h3{
+color:#00ffff;
+text-shadow:0 0 10px #00ffff;
+}
+
+nav a{
+color:#00ffff;
+margin-left:20px;
+text-decoration:none;
+font-size:14px;
+transition:.3s;
+}
+
+nav a:hover{
+color:#ff00ff;
+text-shadow:0 0 10px #ff00ff;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:60px;
+color:#00ffff;
+text-shadow:0 0 15px #00ffff, 0 0 30px #00ffff;
+}
+
+.hero p{
+margin-top:20px;
+max-width:700px;
+font-size:18px;
+color:#cbd5e1;
+}
+
+.logo{
+width:30px;
+margin-bottom:40px;
+filter:drop-shadow(0 0 5px #00ffff);
+}
+
+/* BUTTON */
+button{
+margin-top:25px;
+padding:14px 32px;
+border:none;
+border-radius:12px;
+background:#00ffff;
+color:#050816;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+box-shadow:0 0 15px #00ffff;
+}
+
+button:hover{
+background:#ff00ff;
+color:white;
+box-shadow:0 0 20px #ff00ff;
+transform:scale(1.05);
+}
+
+/* SECTIONS */
+section{
+padding:100px 10%;
+}
+
+section h2{
+color:#00ffff;
+text-shadow:0 0 10px #00ffff;
+}
+
+.card{
+background:rgba(10,15,35,0.7);
+backdrop-filter:blur(20px);
+border:1px solid rgba(0,255,255,0.3);
+color:#ffffff;
+padding:30px;
+border-radius:18px;
+margin-top:25px;
+transition:0.4s;
+box-shadow:0 0 20px rgba(0,255,255,0.15);
+}
+
+.card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 30px #00ffff;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.countdown{
+margin-top:25px;
+font-size:22px;
+font-weight:bold;
+color:#ff00ff;
+text-shadow:0 0 10px #ff00ff;
+}
+
+.counter{
+margin-top:10px;
+font-size:20px;
+color:#00ffff;
+}
+
+.poster{
+display:flex;
+justify-content:center;
+margin-top:30px;
+}
+
+.poster img{
+width:350px;
+border-radius:15px;
+box-shadow:0 0 25px #00ffff;
+}
+
+.footer{
+background:#050816;
+color:#00ffff;
+border-top:1px solid rgba(0,255,255,0.3);
+text-align:center;
+padding:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="mouse-light" id="mouseLight"></div>
+
+<nav><br><img src="logo.png" class="logo">
+<h4>Computer Science & Business Systems<BR>EGSPEC</h4><br>
+<div>
+<a href="#about">About</a>
+<a href="#rounds">Rounds</a>
+<a href="#guidelines">Guidelines</a>
+<a href="#poster">Poster</a>
+<a href="#team">Team</a>
+<a href="#payment">Payment</a>
+<a href="#register">Register</a>
+</div>
+</nav>
+
+<div class="hero">
+<h1 data-aos="fade-up">PitchCraft 360</h1>
+<p data-aos="fade-up">
+UI Business Innovation Challenge • Student Summit Conference 2026
+</p>
+<div class="countdown" id="countdown"></div>
+<div class="counter">
+Participants Registered: <span id="count">128</span>
+</div>
+<a href="#register">
+<button>Register Now</button>
+</a>
+</div>
+
+<section id="about">
+<h2>About the Event</h2>
+<div class="card" data-aos="fade-up">
+Transform Ideas into Impact — The Ultimate UI & Business Strategy Competition.
+Participants design innovative UI advertisements, identify problems and present
+business solutions, followed by a debate round testing communication and
+business awareness.
+</div>
+</section>
+
+<section id="rounds">
+<h2>Event Rounds</h2>
+<div class="grid">
+<div class="card" data-aos="fade-up">
+<h3>Round 1 – ADSPARK</h3>
+Product Advertisement Design using Figma.
+Include logo, tagline, features, pricing and CTA.
+</div>
+<div class="card" data-aos="fade-up">
+<h3>Round 2 – SOLVISION</h3>
+Identify a real-world problem and visualize solution
+through UI screens and business value.
+</div>
+<div class="card" data-aos="fade-up">
+<h3>Final Round – DEBATEX</h3>
+Business Debate Arena focusing on innovation,
+technology and startup thinking.
+</div>
+</div>
+</section>
+
+<section id="guidelines">
+<h2>Event Guidelines</h2>
+<div class="card" data-aos="fade-up">
+• Individual or Team of 2 allowed<br><br>
+• Laptop compulsory<br><br>
+• Figma mandatory for design round<br><br>
+• Internet allowed for research<br><br>
+• Complete rounds within time limit<br><br>
+• Judges decision will be final
+</div>
+</section>
+
+<section id="poster">
+<h2>Event Poster</h2>
+<div class="poster" data-aos="zoom-in">
+<img src="poster.jpg">
+</div>
+</section>
+
+<section id="team">
+<h2>Organizing Committee</h2>
+<div class="grid">
+<div class="card">Patron<br>Principal</div>
+<div class="card">Convenor<br> Dr.S.Praveen Kumar / HOD Department of CSBS</div>
+<div class="card">Staff Coordinators<br>Mrs. S. Shajathi Begam<br>Mrs. T. Ponvardhini</div>
+<div class="card">Student Coordinators<br>Vinotha G - 6385288213<br>Sandhiya Sri M </div>
+</div>
+</section>
+
+<section>
+<h2>Payment Details</h2>
+<div class="card">
+Registration Fee: ₹100 per participant<br><br>
+Payment Method: UPI / GPay / PhonePe<br><br>
+UPI ID: UPI ID:CFST20002836@CUB<br><br>
+Upload payment screenshot during registration.<br><br>
+<img src="qr.png" width="200">
+</div>
+</section>
+
+<section id="register">
+<h2>Registration</h2>
+<div class="card">
+Click below to register for the event<br><br>
+<a href="https://forms.gle/TUGfdkBqneKCh5y86">
+<button>Register Now</button>
+</a>
+</div>
+</section>
+
+<div class="footer">
+Student Summit Conference 2026<br>
+Department of Computer Science and Business Systems
+</div>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+AOS.init();
+
+/* Countdown */
+var eventDate = new Date("March 25, 2026 09:00:00").getTime();
+setInterval(function() {
+var now = new Date().getTime();
+var distance = eventDate - now;
+var days = Math.floor(distance / (1000*60*60*24));
+var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+var seconds = Math.floor((distance % (1000*60))/1000);
+document.getElementById("countdown").innerHTML =
+"Event starts in: " + days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+},1000);
+
+/* Mouse Glow */
+const mouseLight = document.getElementById("mouseLight");
+document.addEventListener("mousemove", e=>{
+mouseLight.style.left = e.clientX + "px";
+mouseLight.style.top = e.clientY + "px";
+});
+</script>
+
+</body>
+</html>
